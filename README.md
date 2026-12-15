@@ -41,7 +41,9 @@ cargo run -p foxac -- run examples/features.foxa
 # JIT an Int function with Cranelift
 cargo run -p foxac -- jit examples/jit_add.foxa
 
-# Package resolve
+# Package manager: `init` writes a Foxa.toml into the current directory
+# (the repo does not ship one), then `resolve` reads it
+cargo run -p foxa-pkg -- init --name demo
 cargo run -p foxa-pkg -- resolve --manifest Foxa.toml
 ```
 
@@ -76,10 +78,10 @@ frontend/          # React playground (compiler, Learn, ML Lab, Help, Feedback)
 compiler/          # Rust compiler crates (foxa-span … foxac)
 runtime/           # Runtime (allocator, async, threads) — planned
 std/               # Standard library — planned
-tools/             # pkg, fmt, lint, doc, lsp — planned
+tools/             # foxa-pkg (package manager); fmt, lint, doc, lsp — planned
 docs/design/       # Architecture and language design
 examples/          # Sample programs
-tests/             # Integration / golden tests
+tests/             # Integration / golden tests — planned
 ```
 
 ## Documentation
@@ -101,4 +103,3 @@ cargo fmt --all
 ## License
 
 Apache-2.0
-# FoxaLang
